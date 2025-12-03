@@ -1,50 +1,97 @@
-# Welcome to your Expo app 👋
+# Pagrin – Dynamic Theme App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A modern React Native mobile application built with **Expo** and **TypeScript**. This project demonstrates advanced global state management, dynamic theming, and local data persistence.
 
-## Get started
+## 📱 Features
 
-1. Install dependencies
+- **Dynamic Theme Engine**: Users can select a primary accent color from a predefined palette.
+- **Dark Mode Support**: Full system-wide dark/light mode toggle that integrates with the selected accent color.
+- **State Persistence**: User preferences (Color & Theme Mode) are saved locally using `AsyncStorage` and persist across app restarts.
+- **Modern Navigation**: Utilizes **Expo Router** (File-based routing) with a Bottom Tab layout.
+- **Responsive UI**: Custom components (Settings, Profile, Home) that adapt seamlessly to theme changes.
+
+## 🛠 Tech Stack
+
+- **Framework**: React Native (Expo SDK 52)
+- **Language**: TypeScript
+- **Routing**: Expo Router (File-based routing)
+- **State Management**: React Context API
+- **Persistence**: @react-native-async-storage/async-storage
+- **Icons**: @expo/vector-icons
+
+## 🚀 Getting Started
+
+Follow these steps to run the project locally.
+
+### Prerequisites
+
+- Node.js installed on your machine.
+- [Expo Go](https://expo.dev/go) app installed on your iOS or Android device (or use a Simulator).
+
+### Installation
+
+1. **Clone the repository**
+
+   ```bash
+   git clone <https://github.com/JayHansea/pagrin-project.git>
+   cd pagrin-project
+   ```
+
+2. **install dependencies**
 
    ```bash
    npm install
    ```
 
-2. Start the app
+3. **Start the application**
 
    ```bash
-   npx expo start
+   npm run start
    ```
 
-In the output, you'll find options to open the app in a
+4. **Run on Device/Simulator**
+   ```bash
+   Press i to run on iOS Simulator.
+   Press a to run on Android Emulator.
+   Scan the QR code using the Expo Go app on your physical device.
+   ```
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 📂 Project Structure
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+This project follows the modern Expo Router structure:
 
 ```bash
-npm run reset-project
+  ├── app/                  # File-based routing directory
+  │   ├── (tabs)/           # Bottom Tab Navigator group
+  │   │   ├── _layout.tsx   # Tab configuration & styling
+  │   │   ├── index.tsx     # Home Screen
+  │   │   ├── profile.tsx   # Profile Screen
+  │   │   └── settings.tsx  # Settings (Theme/Color picker)
+  │   ├── _layout.tsx       # Root layout & ThemeProvider wrapper
+  │   └── +not-found.tsx    # 404 fallback
+  ├── context/
+  │   └── themeContext.tsx  # Global state logic & persistence
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 🧩 Architectural Decisions
 
-## Learn more
+### 1. State Management (Context API)
 
-To learn more about developing your project with Expo, look at the following resources:
+I chose React's built-in **Context API** over Redux or Zustand because the state requirements (Theme Object) are global but relatively simple. It avoids unnecessary boilerplate while ensuring that theme changes trigger re-renders across the entire component tree.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 2. Theming Logic
 
-## Join the community
+The `ThemeContext` computes a `theme` object on the fly based on two state variables:
 
-Join our community of developers creating universal apps.
+- `primaryColor` (User selected)
+- `isDark` (Boolean)
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+This allows for **O(1)** complexity when accessing styles in components (e.g., `backgroundColor: theme.background`).
+
+### 3. Persistence
+
+`AsyncStorage` is used to hydrate the state on app launch. A `useEffect` hook loads the saved preferences immediately upon mounting, ensuring the user sees their preferred theme instantly.
+
+---
+
+Built by **[Tochukwu Ezeokafor]** for the Pagrin Mobile Engineer Task.
